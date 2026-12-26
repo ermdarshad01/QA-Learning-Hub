@@ -1,0 +1,282 @@
+
+.tm-container {
+  padding: 25px 0;
+  color: #202b42;
+}
+
+.tm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.tm-back {
+  border: none;
+  background: transparent;
+  color: #315ce8;
+  cursor: pointer;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.tm-header h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.tm-header p {
+  color: #8490a3;
+  font-size: 13px;
+}
+
+.tm-add-button {
+  background: #315ce8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  cursor: pointer;
+}
+
+.tm-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.tm-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  border: 1px solid #edf0f5;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.tm-stat span {
+  font-size: 25px;
+  background: #edf1ff;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.tm-stat small {
+  color: #8490a3;
+  font-size: 12px;
+}
+
+.tm-stat h2 {
+  margin-top: 5px;
+}
+
+.tm-empty {
+  text-align: center;
+  background: white;
+  padding: 45px 20px;
+  border-radius: 12px;
+}
+
+.tm-empty span {
+  font-size: 45px;
+}
+
+.tm-empty h3 {
+  margin: 12px 0;
+}
+
+.tm-empty p {
+  color: #8490a3;
+  font-size: 13px;
+}
+
+.tm-chapter {
+  background: white;
+  border: 1px solid #e9edf4;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.tm-chapter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: #f8faff;
+  border-bottom: 1px solid #e9edf4;
+}
+
+.tm-chapter-number {
+  font-size: 10px;
+  color: #315ce8;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.tm-chapter-header h3 {
+  margin: 9px 0;
+  font-size: 17px;
+}
+
+.tm-chapter-header p,
+.tm-chapter-header small {
+  color: #8490a3;
+  font-size: 12px;
+}
+
+.tm-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tm-actions button {
+  border: none;
+  background: #edf1ff;
+  color: #315ce8;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.tm-actions .tm-delete {
+  background: #fff0f0;
+  color: #d74444;
+}
+
+.tm-topics {
+  padding: 15px 22px;
+}
+
+.tm-topic {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 5px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.tm-topic-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tm-topic-info > span {
+  background: #e8efff;
+  color: #315ce8;
+  border-radius: 50%;
+  padding: 9px;
+  font-size: 12px;
+}
+
+.tm-topic-info strong {
+  font-size: 13px;
+}
+
+.tm-topic-info small {
+  display: block;
+  color: #8490a3;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.tm-add-topic {
+  background: transparent;
+  color: #315ce8;
+  border: 1px dashed #9aafea;
+  padding: 11px 15px;
+  border-radius: 7px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 12px;
+  width: 100%;
+}
+
+.tm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(15, 25, 45, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.tm-modal {
+  background: white;
+  width: 520px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 27px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tm-modal h2 {
+  margin-bottom: 18px;
+}
+
+.tm-modal label {
+  font-size: 12px;
+  font-weight: bold;
+  margin: 12px 0 7px;
+}
+
+.tm-modal input,
+.tm-modal textarea {
+  padding: 12px;
+  border: 1px solid #dfe4ed;
+  border-radius: 7px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.tm-modal textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.tm-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.tm-modal-buttons button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  background: #edf0f5;
+}
+
+.tm-modal-buttons button[type="submit"] {
+  background: #315ce8;
+  color: white;
+}
+
+@media (max-width: 650px) {
+  .tm-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .tm-chapter-header,
+  .tm-topic {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
