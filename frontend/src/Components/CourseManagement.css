@@ -351,6 +351,18 @@
 }
 
 @media (max-width: 600px) {
+  .course-management {
+    padding: 10px 0;
+  }
+
+  .cm-header {
+    align-items: flex-start;
+  }
+
+  .cm-add-button {
+    width: 100%;
+  }
+
   .cm-stats {
     grid-template-columns: 1fr;
   }
@@ -362,6 +374,34 @@
   .cm-form-row {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .cm-toolbar input {
+    width: 100%;
+  }
+
+  .cm-actions {
+    flex-direction: column;
+  }
+
+  .cm-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .cm-modal {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 16px 16px 0 0;
+    padding: 20px 16px;
+  }
+
+  .cm-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cm-form-actions button {
+    width: 100%;
   }
 }
 /* Course Thumbnail Upload */

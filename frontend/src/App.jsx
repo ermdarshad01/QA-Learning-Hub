@@ -64,14 +64,36 @@ const courses = [
 
 function App() {
   const [activePage, setActivePage] = useState("dashboard");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const completedLessons = 24;
+
+  const pageTitle =
+    activePage === "government-jobs" ? "Government IT Jobs" :
+    activePage === "courses" ? "All Courses" :
+    activePage === "learning" ? "My Learning" :
+    activePage === "categories" ? "Categories" :
+    activePage === "videos" ? "Video Tutorials" :
+    activePage === "notes" ? "Notes & Documents" :
+    activePage === "settings" ? "Settings" : "Dashboard";
+
+  const navigateTo = (page) => {
+    setActivePage(page);
+    setMobileMenuOpen(false);
+  };
 
   return (
     <div className="app">
 
       {/* Sidebar */}
-      <aside className="sidebar">
+      {mobileMenuOpen && (
+        <button
+          className="sidebar-backdrop"
+          aria-label="Close navigation"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+      <aside className={`sidebar ${mobileMenuOpen ? "sidebar-open" : ""}`}>
         <div className="brand">
           <span className="brand-icon">QA</span>
           <span>Learning Hub</span>
@@ -91,28 +113,28 @@ function App() {
 
   <button
     className={`nav-link ${activePage === "dashboard" ? "active" : ""}`}
-    onClick={() => setActivePage("dashboard")}
+    onClick={() => navigateTo("dashboard")}
   >
     <span>▦</span> Dashboard
   </button>
 
   <button
     className={`nav-link ${activePage === "courses" ? "active" : ""}`}
-    onClick={() => setActivePage("courses")}
+    onClick={() => navigateTo("courses")}
   >
     <span>📚</span> All Courses
   </button>
 
   <button
     className={`nav-link ${activePage === "learning" ? "active" : ""}`}
-    onClick={() => setActivePage("learning")}
+    onClick={() => navigateTo("learning")}
   >
     <span>▶</span> My Learning
   </button>
 
   <button
     className={`nav-link ${activePage === "categories" ? "active" : ""}`}
-    onClick={() => setActivePage("categories")}
+    onClick={() => navigateTo("categories")}
   >
     <span>▤</span> Categories
   </button>
@@ -124,7 +146,7 @@ function App() {
   className={`nav-link jobs-nav-link ${
     activePage === "government-jobs" ? "active" : ""
   }`}
-  onClick={() => setActivePage("government-jobs")}
+  onClick={() => navigateTo("government-jobs")}
 >
   <span>💼</span> Government IT Jobs
   <span className="jobs-new-badge">NEW</span>
@@ -133,21 +155,21 @@ function App() {
 
   <button
     className="nav-link"
-    onClick={() => setActivePage("videos")}
+    onClick={() => navigateTo("videos")}
   >
     <span>🎬</span> Video Tutorials
   </button>
 
   <button
     className="nav-link"
-    onClick={() => setActivePage("notes")}
+    onClick={() => navigateTo("notes")}
   >
     <span>📄</span> Notes & Documents
   </button>
 
   <button
     className="nav-link"
-    onClick={() => setActivePage("settings")}
+    onClick={() => navigateTo("settings")}
   >
     <span>⚙</span> Settings
   </button>
@@ -161,19 +183,20 @@ function App() {
       <main className="main-content">
 
         {/* Top Navbar */}
-        <h2>
-  {activePage === "government-jobs" ? "Government IT Jobs" :
-   activePage === "courses" ? "All Courses" :
-   activePage === "learning" ? "My Learning" :
-   activePage === "categories" ? "Categories" :
-   activePage === "videos" ? "Video Tutorials" :
-   activePage === "notes" ? "Notes & Documents" :
-   activePage === "settings" ? "Settings" : "Dashboard"}
-</h2>
         <header className="topbar">
-          <div>
-            <span className="breadcrumb">Pages / Dashboard</span>
-            <h2>Dashboard</h2>
+          <div className="topbar-title">
+            <button
+              className="mobile-menu-button"
+              aria-label="Open navigation"
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen(true)}
+            >
+              ☰
+            </button>
+            <div>
+              <span className="breadcrumb">Pages / {pageTitle}</span>
+              <h2>{pageTitle}</h2>
+            </div>
           </div>
           <button
   className="primary-button"

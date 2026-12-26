@@ -270,6 +270,18 @@
 }
 
 @media (max-width: 650px) {
+  .tm-container {
+    padding: 10px 0;
+  }
+
+  .tm-header {
+    align-items: flex-start;
+  }
+
+  .tm-add-button {
+    width: 100%;
+  }
+
   .tm-stats {
     grid-template-columns: 1fr;
   }
@@ -278,5 +290,34 @@
   .tm-topic {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .tm-actions,
+  .tm-actions button {
+    width: 100%;
+  }
+
+  .tm-actions {
+    flex-direction: column;
+  }
+
+  .tm-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .tm-modal {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 16px 16px 0 0;
+    padding: 20px 16px;
+  }
+
+  .tm-modal-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .tm-modal-buttons button {
+    width: 100%;
   }
 }
