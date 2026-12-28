@@ -1,0 +1,4 @@
+Method	API	Description
+GET	/api/health	Backend health check
+GET	/api/sources	Official recruitment sources
+GET	/api/jobs	Government job notifications

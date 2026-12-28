@@ -3,11 +3,19 @@ const express = require("express");
 const cors = require("cors");
 
 require("dotenv").config();
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./swagger");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+// Swagger API Documentation
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec)
+);
 
 // Official recruitment sources
 const SOURCES = [
@@ -52,7 +60,27 @@ const SOURCES = [
     url: "https://www.ncs.gov.in/"
   }
 ];
-
+/**
+ * @swagger
+ * /api/health:
+ *   get:
+ *     summary: Check backend health
+ *     tags: [Health]
+ *     responses:
+ *       200:
+ *         description: Backend is running successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: QA Learning Hub API is running!
+ */
 // Health check
 app.get("/api/health", (req, res) => {
   res.json({
@@ -60,7 +88,38 @@ app.get("/api/health", (req, res) => {
     message: "QA Learning Hub API is running!"
   });
 });
-
+/**
+ * @swagger
+ * /api/sources:
+ *   get:
+ *     summary: Get official government recruitment sources
+ *     tags: [Government Jobs]
+ *     responses:
+ *       200:
+ *         description: List of official recruitment sources
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 sources:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                       name:
+ *                         type: string
+ *                       level:
+ *                         type: string
+ *                       url:
+ *                         type: string
+ *                         format: uri
+ */
 // List official sources
 app.get("/api/sources", (req, res) => {
   res.json({
@@ -68,7 +127,62 @@ app.get("/api/sources", (req, res) => {
     sources: SOURCES
   });
 });
-
+/**
+ * @swagger
+ * /api/jobs:
+ *   get:
+ *     summary: Fetch government job notifications from SSC
+ *     tags: [Government Jobs]
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *         description: Page number for pagination
+ *     responses:
+ *       200:
+ *         description: Government job notifications fetched successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 source:
+ *                   type: string
+ *                   example: SSC Official Website
+ *                 count:
+ *                   type: integer
+ *                 currentPage:
+ *                   type: integer
+ *                 totalPages:
+ *                   type: integer
+ *                 jobs:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                       title:
+ *                         type: string
+ *                       department:
+ *                         type: string
+ *                       category:
+ *                         type: string
+ *                       notificationUrl:
+ *                         type: string
+ *                         format: uri
+ *                       officialUrl:
+ *                         type: string
+ *                         format: uri
+ *       502:
+ *         description: Unable to fetch SSC notifications
+ */
 // Fetch live SSC notifications
 app.get("/api/jobs", async (req, res) => {
   try {
